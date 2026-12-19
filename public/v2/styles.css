@@ -1,0 +1,264 @@
+/* FARKO design system — v2, monochrome
+   Black and white only: no hue anywhere. That costs information, because this product used
+   colour to carry state, so state is re-encoded on things a greyscale reader still has:
+   the word itself, a glyph, the weight, and a rule on the left edge of the row.
+     FOUND      ●  solid white, weight 600, 3px solid left rule
+     ANSWERED   ○  silver, weight 400, 1px solid left rule
+     NOT FOUND  ⊘  silver, 1px dashed left rule
+     UNCHECKED  ·  dim, 1px dotted left rule
+     BLOCKED    ▨  dim, 2px double left rule
+     SET ASIDE  ◌  dim, 3px dotted left rule
+   Type: IBM Plex Sans Arabic for the interface (it is drawn for Arabic and holds at 11px),
+   IBM Plex Sans for Latin, IBM Plex Mono for identifiers, hashes and counts. All three are
+   SIL Open Font License, served by Google Fonts with display=swap, so nothing is paid and
+   text renders before the font arrives. */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --navy-900: #000000;
+  --navy-850: #070707;
+  --navy-800: #101010;
+  --navy-700: #1A1A1A;
+  --blue: #FFFFFF;
+  --blue-dim: #E4E4E4;
+  --cyan: #FFFFFF;
+  --silver: #F5F5F5;
+  --silver-70: rgba(245, 245, 245, 0.72);
+  --silver-50: rgba(245, 245, 245, 0.50);
+  --silver-35: rgba(245, 245, 245, 0.32);
+  --line: rgba(245, 245, 245, 0.12);
+  --line-strong: rgba(245, 245, 245, 0.24);
+  --red: #FFFFFF;
+
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --sans: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --pad: 16px;
+  --rail: 236px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--navy-900);
+  color: var(--silver);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+.shell { display: grid; grid-template-columns: var(--rail) 1fr; min-height: 100vh; }
+
+/* ---- rail ---- */
+.rail {
+  background: var(--navy-850);
+  border-right: 1px solid var(--line);
+  padding: 18px 12px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.brand { display: flex; align-items: center; gap: 9px; padding: 0 8px 18px; }
+.brand .glyph {
+  width: 22px; height: 22px; border-radius: var(--r-sm);
+  border: 1px solid var(--cyan);
+  display: grid; place-items: center;
+  font-size: 11px; color: var(--cyan); font-family: var(--mono);
+}
+.brand .name { font-size: 13px; letter-spacing: 0.16em; font-weight: 600; color: var(--silver); }
+.brand .tag { font-size: 10px; color: var(--silver-35); letter-spacing: 0.08em; }
+
+.nav { display: flex; flex-direction: column; gap: 1px; }
+.nav .group { padding: 14px 8px 6px; font-size: 10px; letter-spacing: 0.14em; color: var(--silver-35); }
+.nav a, .nav span.off {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 8px; border-radius: var(--r-sm);
+  font-size: 13px; color: var(--silver-70);
+}
+.nav a:hover { background: var(--navy-800); color: var(--silver); text-decoration: none; }
+.nav a[aria-current="page"] { background: var(--navy-800); color: var(--silver); box-shadow: inset 2px 0 0 var(--cyan); }
+.nav span.off { color: var(--silver-35); cursor: default; }
+.nav span.off em { font-style: normal; font-size: 10px; letter-spacing: 0.08em; border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 6px; }
+
+/* ---- main ---- */
+.main { min-width: 0; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 22px; border-bottom: 1px solid var(--line);
+  background: var(--navy-900); position: sticky; top: 0; z-index: 5;
+}
+.topbar h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.01em; }
+.topbar .crumb { font-size: 11px; color: var(--silver-35); letter-spacing: 0.1em; text-transform: uppercase; }
+.topbar .env { font-size: 11px; color: var(--silver-50); font-family: var(--mono); }
+
+.wrap { padding: 22px; max-width: 1180px; }
+
+.lede { color: var(--silver-70); max-width: 74ch; margin: 0 0 18px; }
+
+/* ---- query ---- */
+.query { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+.query input[type="text"] {
+  flex: 1 1 260px; min-width: 200px;
+  background: var(--navy-800); border: 1px solid var(--line-strong); border-radius: var(--r-md);
+  color: var(--silver); font: inherit; padding: 10px 12px;
+}
+.query input[type="text"]:focus { outline: none; border-color: var(--silver); box-shadow: 0 0 0 3px rgba(245, 245, 245, 0.18); }
+.query select {
+  background: var(--navy-800); border: 1px solid var(--line-strong); border-radius: var(--r-md);
+  color: var(--silver); font: inherit; padding: 10px 12px;
+}
+.btn {
+  /* white on white was invisible in the first monochrome pass: the primary button is a white
+     block with black text now, which is the loudest mark this palette has */
+  background: var(--blue); color: #000000; border: 1px solid var(--blue);
+  border-radius: var(--r-md); padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer;
+}
+.btn:hover { background: var(--blue-dim); border-color: var(--blue-dim); }
+.btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+.btn.ghost { background: transparent; color: var(--silver); border-color: var(--line-strong); font-weight: 500; }
+.btn.ghost:hover { background: var(--navy-800); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.hint { font-size: 12px; color: var(--silver-50); margin: 10px 0 0; }
+
+/* ---- panel ---- */
+.panel { background: var(--navy-850); border: 1px solid var(--line); border-radius: var(--r-lg); margin-top: 18px; }
+.panel .head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px; border-bottom: 1px solid var(--line);
+}
+.panel .head h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
+.panel .head .meta { font-size: 11px; color: var(--silver-35); font-family: var(--mono); }
+.panel .body { padding: 14px 16px; }
+
+/* ---- progress ---- */
+.progress { display: flex; align-items: center; gap: 12px; }
+.track { flex: 1; height: 4px; background: var(--navy-700); border-radius: 999px; overflow: hidden; }
+.track .fill { height: 100%; width: 0%; background: var(--cyan); transition: width 220ms ease; }
+.progress .num { font-family: var(--mono); font-size: 12px; color: var(--silver-70); min-width: 108px; text-align: right; }
+
+/* ---- totals ---- */
+/* the grid used to be separated by showing the line colour through 1px gaps. when the tiles
+   wrap to two columns, the unused cell of the last row showed that colour as a solid block
+   beside the confidence tile. each tile now draws its own hairline instead. */
+.totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 1px; background: transparent; border-radius: var(--r-md); overflow: hidden; }
+.tot { background: var(--navy-850); padding: 10px 12px; box-shadow: inset 0 0 0 1px var(--line); }
+.tot .n { font-family: var(--mono); font-size: 20px; line-height: 1.2; }
+.tot .k { font-size: 11px; letter-spacing: 0.06em; color: var(--silver-50); text-transform: uppercase; }
+.tot.positive .n { color: var(--cyan); }
+.tot.muted .n { color: var(--silver-70); }
+.tot.fail .n { color: var(--red); }
+
+/* ---- rows ---- */
+.rows { margin-top: 14px; border-top: 1px solid var(--line); }
+.row {
+  display: grid; grid-template-columns: 200px 1fr auto; gap: 14px; align-items: baseline;
+  padding: 9px 2px; border-bottom: 1px solid var(--line);
+}
+.row .site { font-weight: 500; font-size: 13px; }
+.row .what { color: var(--silver-70); font-size: 12.5px; }
+.row .what .why { display: block; color: var(--silver-35); font-size: 11.5px; margin-top: 2px; }
+.row .link { font-family: var(--mono); font-size: 11px; color: var(--silver-50); text-align: right; white-space: nowrap; }
+
+/* ---- state chips: the six states, none of them lost to the palette ---- */
+.state { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; white-space: nowrap; font-family: var(--mono); }
+.state .dot { display: none; }
+
+/* colour is gone, so every state carries one glyph before the word, a weight, and a left rule
+   on the row. the old dot is hidden: two marks for one state read as noise at 11px. */
+.state::before { font-size: 11px; line-height: 1; opacity: 1; }
+
+.state.found { color: var(--silver); font-weight: 600; }
+.state.found::before { content: "\25CF"; }
+.state.found .dot { background: var(--silver); }
+
+.state.answered { color: var(--silver-70); font-weight: 400; }
+.state.answered::before { content: "\25CB"; }
+.state.answered .dot { border: 1px solid var(--silver-70); }
+
+.state.unknown { color: var(--silver-50); font-weight: 400; }
+.state.unknown::before { content: "\25CC"; }
+.state.unknown .dot { border: 1px dashed var(--silver-50); }
+
+.state.blocked { color: var(--silver-35); font-weight: 400; }
+.state.blocked::before { content: "\25A8"; }
+.state.blocked .dot { background: var(--silver-35); }
+
+.state.notfound { color: var(--silver-70); font-weight: 400; }
+.state.notfound::before { content: "\2298"; }
+.state.notfound .dot { background: transparent; border: 1.5px solid var(--silver-70); }
+
+.state.unchecked { color: var(--silver-35); font-weight: 400; }
+.state.unchecked::before { content: "\00B7"; }
+.state.unchecked .dot { background: transparent; border: 1px solid var(--line-strong); }
+
+/* the single red: a sanctions hit or a hard failure, and nothing else */
+.alert { border: 1px solid rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.07); border-radius: var(--r-md); padding: 10px 12px; color: var(--silver); }
+.alert strong { color: var(--red); }
+
+.foot { padding: 18px 22px 40px; color: var(--silver-35); font-size: 11.5px; max-width: 90ch; }
+.foot p { margin: 0 0 6px; }
+
+/* ---- phone ---- */
+.rail-toggle { display: none; }
+@media (max-width: 860px) {
+  .shell { grid-template-columns: 1fr; }
+  /* the rail collapses to one scrollable strip on a phone: the whole 16-item list would
+     otherwise push the page content a full screen down, which is the opposite of usable. */
+  .rail { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 10px 10px 8px; }
+  .brand { padding: 0 4px 10px; }
+  .brand .tag { display: none; }
+  .rail .nav { display: flex; flex-direction: row; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .rail .nav .group { display: none; }
+  .rail .nav a, .rail .nav span.off { flex: 0 0 auto; white-space: nowrap; font-size: 12px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; }
+  /* on a phone the strip is the only navigation, so it leads with the pages that exist
+     and puts the six that do not at the end instead of opening on two dead chips. */
+  .rail .nav a { order: 1; }
+  .rail .nav span.off { order: 2; }
+  .rail .nav a[aria-current="page"] { order: 0; }
+  .rail .nav a[aria-current="page"] { box-shadow: none; border-color: var(--cyan); }
+  .wrap { padding: 16px; }
+  .topbar { padding: 12px 16px; }
+  .row { grid-template-columns: 1fr; gap: 4px; }
+  .row .link { text-align: left; }
+  .totals { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  .query input[type="text"], .query select, .btn { flex: 1 1 100%; }
+  .tot .n { font-size: 17px; }
+}
+
+
+/* ---- state as a rule on the row's left edge -------------------------------------------------
+   A reader scanning the left margin sees the shape of the rule before reading a word. Solid,
+   dashed, dotted and double are distinguishable in pure black and white and at a glance. */
+.row.st-found { border-left: 3px solid var(--silver); padding-left: 12px; }
+.row.st-answered { border-left: 1px solid var(--silver-70); padding-left: 12px; }
+.row.st-not-found { border-left: 1px dashed var(--silver-70); padding-left: 12px; }
+.row.st-unavailable, .row.st-unchecked, .row.st-unknown { border-left: 1px dotted var(--silver-35); padding-left: 12px; }
+.row.st-blocked { border-left: 3px double var(--silver-35); padding-left: 12px; }
+
+/* the one thing that used to be red: a hard failure is inverted, not coloured. black text on
+   white is the loudest mark this palette has, and it survives greyscale by construction. */
+/* the inverted alert is the hard-failure mark: white block, black text. the earlier rule
+   coloured <strong> with the accent token, which is now white, so the sentence that says
+   what happened rendered white on white. */
+.alert { background: var(--silver); color: #000000; border: 0; font-weight: 600; }
+.alert strong { font-weight: 600; color: #000000; }
+
+/* ---- the reading: what the field was taken to be, and the other reading if any ---- */
+.reading { margin: 10px 0 0; }
+.reading .rd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.reading .rd .why { color: var(--silver-50); font-size: 12px; line-height: 1.6; max-width: 78ch; }
+.reading .alts { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+.reading .alts .btn.alt { background: transparent; color: var(--silver); border: 1px solid var(--line-strong); font-size: 12px; padding: 6px 10px; }
+.reading .alts .btn.alt:hover { background: var(--navy-800); }

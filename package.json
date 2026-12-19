@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "wrangler": "^4.176.0"
+  },
+  "name": "farko"
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>FARKO — monitoring</title>
+<meta name="theme-color" content="#080D19" />
+<link rel="stylesheet" href="/v2/styles.css?v=4" />
+<style>
+  .mwrap { display: grid; grid-template-columns: 200px 1fr 320px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--navy-850); margin-top: 16px; }
+  .mlayers { border-right: 1px solid var(--line); padding: 12px; }
+  .mlayers h3, .mbrief h3, .mstrip h3 { font-size: 10px; letter-spacing: 0.16em; color: var(--silver-35); margin: 0 0 8px; text-transform: uppercase; }
+  .mlayers label { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); cursor: pointer; color: var(--silver-70); }
+  .mlayers i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .mlayers .n { color: var(--silver-35); margin-left: auto; font-size: 11px; font-family: var(--mono); }
+  .mmap { position: relative; overflow: hidden; height: 460px; background: var(--navy-900); }
+  .mmap svg { width: 100%; height: 100%; display: block; }
+  .mbrief { border-left: 1px solid var(--line); padding: 12px 14px; overflow: auto; font-size: 12px; line-height: 1.6; max-height: 460px; }
+  .mbrief p { color: var(--silver-70); margin: 0 0 8px; }
+  .mbrief .cite { color: var(--cyan); font-size: 11px; display: block; margin-top: 2px; font-family: var(--mono); }
+  .mstrip { border-top: 1px solid var(--line); padding: 12px 14px; max-height: 260px; overflow: auto; }
+  .m-item { display: grid; grid-template-columns: 74px 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 11.5px; }
+  .m-item .t { color: var(--silver-35); font-size: 10px; font-family: var(--mono); }
+  .m-item a { color: var(--silver); text-decoration: none; }
+  .m-item a:hover { color: var(--cyan); text-decoration: underline; }
+  .m-item .s { color: var(--silver-35); font-size: 10px; }
+  @media (max-width: 900px) {
+    .mwrap { grid-template-columns: 1fr; }
+    .mlayers { display: flex; flex-wrap: wrap; gap: 6px 14px; border-right: none; border-bottom: 1px solid var(--line); }
+    .mlayers h3 { width: 100%; }
+    .mlayers label { border: 0; padding: 2px 0; }
+    .mmap { height: 44vh; }
+    .mbrief { border-left: none; border-top: 1px solid var(--line); max-height: none; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <span class="glyph">◈</span>
+      <span><span class="name">FARKO</span><br /><span class="tag">public-source intelligence</span></span>
+    </div>
+    <nav class="nav">
+      <span class="group">OVERVIEW</span>
+      <a href="/v2/overview">Intelligence Overview</a>
+      <span class="group">SEARCH</span>
+      <a href="/v2/search">One search</a>
+      <a href="/v2/password">Password exposure</a>
+<span class="group">INFRASTRUCTURE</span>
+      <a href="/v2/corporate">Corporate</a>
+      <span class="group">INTELLIGENCE</span>
+      <a href="/v2/graph">Investigation Graph</a>
+      <span class="group">OPERATIONS</span>
+      <a href="/v2/monitor" aria-current="page">Monitoring</a>
+      <a href="/sources">Data Sources</a>
+      <a href="/cli">Command Line</a>
+      <a href="/v2/settings">Settings</a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div><div class="crumb">Operations</div><h1>Monitoring</h1></div>
+      <div class="env">free sources · no paid keys</div>
+    </div>
+
+    <div class="wrap">
+      <p class="lede">Public reporting on a world map, one layer at a time, from a free feed. A layer that did not answer this run is named as unread rather than shown as empty.</p>
+
+      <div class="mwrap">
+        <aside class="mlayers" id="mlayers"><h3>Layers</h3></aside>
+        <div class="mmap"><svg id="mmap" role="img" aria-label="world map of public events"></svg></div>
+        <aside class="mbrief" id="mbrief"><h3>Brief</h3><p>reading the public feed</p></aside>
+      </div>
+
+      <div class="panel">
+        <div class="mstrip"><h3>Latest</h3><div id="mstrip"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/v2/monitor.js?v=1" defer></script>
+</body>
+</html>

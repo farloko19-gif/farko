@@ -1,0 +1,10 @@
+node_modules/
+public/_worker.js
+public/sanctions/
+public/icij/
+public/monitor/feed.json
+public/monitor/state.json
+*.orig
+*.rej
+*.bak
+.env*

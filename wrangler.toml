@@ -1,0 +1,13 @@
+name = "shadowmap"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "SUBS"
+id = "db77e4760a2d48ff8c37c000f13697ff"
+
+[vars]
+VODAFONE_CASH = "01024793380"
+PRICE_EGP = ""
+PRICE_PERIOD = "شهريًا"
+ADMIN_PASSCODE = "egMdhaD_vtub"

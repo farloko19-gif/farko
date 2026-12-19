@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>FARKO — command line</title>
+<meta name="theme-color" content="#080D19" />
+<link rel="stylesheet" href="/v2/styles.css?v=4" />
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <span class="glyph">◈</span>
+      <span>
+        <span class="name">FARKO</span><br />
+        <span class="tag">public-source intelligence</span>
+      </span>
+    </div>
+    <nav class="nav">
+      <span class="group">OVERVIEW</span>
+      <a href="/v2/overview">Intelligence Overview</a>
+      <span class="group">SEARCH</span>
+      <a href="/v2/search">One search</a>
+      <a href="/v2/password">Password exposure</a>
+<span class="group">INFRASTRUCTURE</span>
+      <a href="/v2/corporate">Corporate</a>
+      <span class="group">INTELLIGENCE</span>
+      <a href="/v2/graph">Investigation Graph</a>
+      <span class="group">OPERATIONS</span>
+      <a href="/v2/monitor">Monitoring</a>
+      <a href="/sources">Data Sources</a>
+      <a href="/cli" aria-current="page">Command Line</a>
+      <a href="/v2/settings">Settings</a>
+
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="crumb">Operations</div>
+        <h1>Command Line</h1>
+      </div>
+      <div class="env">free sources · no paid keys</div>
+    </div>
+
+    <div class="wrap" data-sections="">
+      <p class="lede">The same engines, over HTTP. Every endpoint takes a POST with a JSON body and answers JSON; personal values are always in the body, never in a URL.</p>
+      <section class="panel">
+        <div class="head"><h2>Endpoints</h2><span class="meta">POST · application/json</span></div>
+        <div class="body"><div class="rows" id="rows" style="border-top:none;margin-top:0">
+          <div class="row"><div><span class="state found"><span class="dot"></span>POST</span></div><div class="what">/api/username<span class="why">{"handle": "torvalds", "from": 0, "size": 24, "list": "sherlock"}</span></div><div class="link">profile pages</div></div>
+          <div class="row"><div><span class="state found"><span class="dot"></span>POST</span></div><div class="what">/api/name<span class="why">{"name": "Viktor Bout"}</span></div><div class="link">name structure and sanctions</div></div>
+          <div class="row"><div><span class="state found"><span class="dot"></span>POST</span></div><div class="what">/api/email<span class="why">{"email": "info@example.com"}</span></div><div class="link">domain records, not stored</div></div>
+          <div class="row"><div><span class="state found"><span class="dot"></span>POST</span></div><div class="what">/api/phone<span class="why">{"phone": "+447700900123", "region": "GB"}</span></div><div class="link">numbering plan</div></div>
+          <div class="row"><div><span class="state found"><span class="dot"></span>POST</span></div><div class="what">/api/report<span class="why">{"q": "github.com", "city": "", "phase": "full"}</span></div><div class="link">the full report</div></div>
+          <div class="row"><div><span class="state found"><span class="dot"></span>GET</span></div><div class="what">/api/health<span class="why">no body</span></div><div class="link">version and time</div></div>
+        </div></div>
+      </section>
+
+      <section class="panel">
+        <div class="head"><h2>Example</h2><span class="meta">curl</span></div>
+        <div class="body"><pre style="margin:0;white-space:pre-wrap;font-family:var(--mono);font-size:12px;color:var(--silver-70)">curl -sS https://shadowmap-bod.pages.dev/api/username   -H 'content-type: application/json'   -d '{"handle":"torvalds","from":0,"size":24,"list":"sherlock"}'</pre></div>
+      </section>
+    </div>
+
+    <div class="foot">
+      <p>No endpoint accepts a personal value in a URL, and none of them store what you send. The username endpoint answers in batches because each request has a hard budget of outbound requests.</p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

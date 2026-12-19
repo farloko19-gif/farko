@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>FARKO — investigation graph</title>
+<meta name="theme-color" content="#080D19" />
+<link rel="stylesheet" href="/v2/styles.css?v=4" />
+<style>
+  .gwrap { display: grid; grid-template-columns: 1fr 320px; gap: 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--navy-850); margin-top: 16px; }
+  .gcanvas { position: relative; height: 560px; touch-action: none; background: var(--navy-900); }
+  .gcanvas svg { display: block; width: 100%; height: 100%; }
+  .glegend { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 12px; flex-wrap: wrap; padding: 8px 12px; border-top: 1px solid var(--line); background: rgba(8, 13, 25, 0.9); font-size: 10.5px; letter-spacing: 0.05em; color: var(--silver-50); }
+  .glegend span { display: flex; align-items: center; gap: 5px; }
+  .glegend i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .gside { border-left: 1px solid var(--line); overflow: auto; overflow-x: hidden; padding: 12px 14px; max-height: 560px; }
+  .gside .row { overflow-wrap: anywhere; }
+  .gside .row b { display: block; }
+  .gside h3 { font-size: 10px; letter-spacing: 0.16em; color: var(--silver-35); margin: 14px 0 6px; text-transform: uppercase; }
+  .gside h3:first-child { margin-top: 0; }
+  /* the global .row is a three-column grid for field tables; inside the side panel these
+     rows are plain stacked text, so the grid has to be turned off or every line collapses
+     into a one-character column. */
+  .gside .row { display: block; grid-template-columns: none; border-bottom: 1px solid var(--line); padding: 7px 0; font-size: 12px; line-height: 1.5; }
+  .gside .row b { color: var(--silver); font-weight: 600; }
+  .gside .row .m { color: var(--silver-35); font-size: 10.5px; }
+  .gside .row .id { color: var(--silver-35); font-size: 10px; display: block; font-family: var(--mono); }
+  .gtimeline { border-top: 1px solid var(--line); padding: 12px 14px; max-height: 240px; overflow: auto; }
+  .gtimeline h3 { font-size: 10px; letter-spacing: 0.16em; color: var(--silver-35); margin: 0 0 8px; }
+  .tl { display: grid; grid-template-columns: 84px 1fr; gap: 8px; font-size: 11.5px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .tl .d { color: var(--cyan); font-family: var(--mono); font-size: 10.5px; }
+  .tl .s { color: var(--silver-35); font-size: 10px; }
+  @media (max-width: 860px) {
+    .gwrap { grid-template-columns: 1fr; }
+    .gcanvas { height: 58vh; }
+    .gside { border-left: none; border-top: 1px solid var(--line); max-height: none; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <span class="glyph">◈</span>
+      <span><span class="name">FARKO</span><br /><span class="tag">public-source intelligence</span></span>
+    </div>
+    <nav class="nav">
+      <span class="group">OVERVIEW</span>
+      <a href="/v2/overview">Intelligence Overview</a>
+      <span class="group">SEARCH</span>
+      <a href="/v2/search">One search</a>
+      <a href="/v2/password">Password exposure</a>
+<span class="group">INFRASTRUCTURE</span>
+      <a href="/v2/corporate">Corporate</a>
+      <span class="group">INTELLIGENCE</span>
+      <a href="/v2/graph" aria-current="page">Investigation Graph</a>
+      <span class="group">OPERATIONS</span>
+      <a href="/v2/monitor">Monitoring</a>
+      <a href="/sources">Data Sources</a>
+      <a href="/cli">Command Line</a>
+      <a href="/v2/settings">Settings</a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div><div class="crumb">Intelligence</div><h1>Investigation Graph</h1></div>
+      <div class="env">free sources · no paid keys</div>
+    </div>
+
+    <div class="wrap">
+      <p class="lede">Every node is a fact one source stated about this entity, and every edge names the source that stated it and the date it was read. Nothing is inferred: a shared name is not an edge, and a node with no source does not appear.</p>
+
+      <form class="query" id="gform" autocomplete="off">
+        <input id="gq" type="text" maxlength="200" placeholder="a company, a place or a domain" required />
+        <button class="btn" type="submit">Build graph</button>
+      </form>
+
+      <div class="gwrap">
+        <div class="gcanvas" id="gcanvas">
+          <svg id="gsvg"></svg>
+          <div class="glegend" id="glegend"><span>nothing built yet</span></div>
+        </div>
+        <div class="gside" id="gside"><h3>Entity</h3><div class="row">run a query to build the graph</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="gtimeline">
+          <h3>Timeline · dated edges only</h3>
+          <div id="gtlbody"><div class="tl"><div class="d">—</div><div>no graph yet</div></div></div>
+        </div>
+      </div>
+
+      <p class="hint">Click a node to rebuild the graph around it. On a phone the graph is capped at 28 nodes; the rest are counted, not silently dropped.</p>
+      <p class="hint">A network node ending in <b>· no ASN</b> is one a source named without stating its ASN. It is kept as its own node rather than merged into an ASN node by name, because a shared name is not evidence that it is the same network.</p>
+    </div>
+  </div>
+</div>
+<script src="/v2/graph.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>FARKO — domain & report</title>
+<meta name="theme-color" content="#080D19" />
+<link rel="stylesheet" href="/v2/styles.css?v=4" />
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <span class="glyph">◈</span>
+      <span>
+        <span class="name">FARKO</span><br />
+        <span class="tag">public-source intelligence</span>
+      </span>
+    </div>
+    <nav class="nav">
+      <span class="group">OVERVIEW</span>
+      <a href="/v2/overview">Intelligence Overview</a>
+      <span class="group">SEARCH</span>
+      <a href="/v2/search">One search</a>
+      <a href="/v2/password">Password exposure</a>
+<span class="group">INFRASTRUCTURE</span>
+      <a href="/v2/corporate">Corporate</a>
+      <span class="group">INTELLIGENCE</span>
+      <a href="/v2/graph">Investigation Graph</a>
+      <span class="group">OPERATIONS</span>
+      <a href="/v2/monitor">Monitoring</a>
+      <a href="/sources">Data Sources</a>
+      <a href="/cli">Command Line</a>
+      <a href="/v2/settings">Settings</a>
+
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="crumb">Identifiers</div>
+        <h1>Domain & report</h1>
+      </div>
+      <div class="env">free sources · no paid keys</div>
+    </div>
+
+    <div class="wrap" data-sections="">
+      <p class="lede">One query — a company, a place, a domain, an email, a phone or a national ID — assembled from public sources only. Every line carries its source and the date it was read, and anything a source would not answer is shown as unavailable with the reason rather than left out.</p>
+      <form class="query" id="f" autocomplete="off">
+        <input id="q" type="text" maxlength="200" dir="auto" placeholder="a company, a place, a domain, an email, a phone or a national ID" required />
+        <input id="city" type="text" maxlength="80" dir="auto" placeholder="city (optional)" />
+        <input id="country" type="text" maxlength="2" placeholder="country code (optional, e.g. DE)" autocomplete="off" aria-label="ISO country code" style="max-width:230px" />
+        <button class="btn" type="submit">Run report</button>
+      </form>
+      <p class="hint">A two-letter country code narrows the registry name search to entities registered there, and the report states which it did; leave it empty to search every jurisdiction. The report reads live sources and takes about ten seconds. Nothing is stored: the query is used for this answer and dropped.</p>
+
+      <section class="panel" id="panel" hidden>
+        <div class="head">
+          <h2 id="panelTitle">Report</h2>
+          <span class="meta" id="panelMeta"></span>
+        </div>
+        <div class="body">
+          <div class="totals" id="totals" style="margin-bottom:14px"></div>
+          <div id="sections"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="hardfail" hidden>
+        <div class="body"><div class="alert"><strong>Nothing was returned.</strong> <span id="hardfailText"></span></div></div>
+      </section>
+    </div>
+
+    <div class="foot">
+      <p>No paid data: no Google Places, no Google reviews, no Meta or TikTok research APIs. No source is ever asked who is inside a place right now. A blocked or timed-out source is named as such and is never counted as an absence.</p>
+    </div>
+  </div>
+</div>
+<script src="/v2/domain.js"></script>
+</body>
+</html>

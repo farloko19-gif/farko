@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>FARKO — unified search</title>
+<meta name="theme-color" content="#080D19" />
+<link rel="stylesheet" href="/v2/styles.css?v=4" />
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <span class="glyph">◈</span>
+      <span>
+        <span class="name">FARKO</span><br />
+        <span class="tag">public-source intelligence</span>
+      </span>
+    </div>
+    <nav class="nav">
+      <span class="group">OVERVIEW</span>
+      <a href="/v2/overview">Intelligence Overview</a>
+      <span class="group">SEARCH</span>
+      <a href="/v2/search" aria-current="page">One search</a>
+      <a href="/v2/password">Password exposure</a>
+<span class="group">INFRASTRUCTURE</span>
+      <a href="/v2/corporate">Corporate</a>
+      <span class="group">INTELLIGENCE</span>
+      <a href="/v2/graph">Investigation Graph</a>
+      <span class="group">OPERATIONS</span>
+      <a href="/v2/monitor">Monitoring</a>
+      <a href="/sources">Data Sources</a>
+      <a href="/cli">Command Line</a>
+      <a href="/v2/settings">Settings</a>
+
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="crumb">Overview</div>
+        <h1>Unified Search</h1>
+      </div>
+      <div class="env">free sources · no paid keys</div>
+    </div>
+
+    <div class="wrap" data-sections="">
+      <p class="lede">One box, and it reads the input type before it decides what to run. Every engine that answered is listed with what it returned, every engine that was not run is listed with the reason, and a section with no engine behind it is named rather than filled.</p>
+
+      <form class="query" id="f" autocomplete="off">
+        <input id="q" type="text" maxlength="254" placeholder="a name, a domain, an email, a phone number or a handle" required />
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <p class="hint" id="detect">The input type is decided from what you type, and stated back before anything runs.</p>
+      <div class="reading" id="reading" hidden></div>
+
+      <section class="panel" id="ranPanel" hidden>
+        <div class="head"><h2>What ran</h2><span class="meta" id="ranMeta"></span></div>
+        <div class="body"><div class="rows" id="ranRows" style="border-top:none;margin-top:0"></div></div>
+      </section>
+
+      <section class="panel" id="skipPanel" hidden>
+        <div class="head"><h2>Not run</h2><span class="meta">with the reason, so silence is never mistaken for a clean result</span></div>
+        <div class="body"><div class="rows" id="skipRows" style="border-top:none;margin-top:0"></div></div>
+      </section>
+
+      <section class="panel" id="engPanel" hidden>
+        <div class="head"><h2>Search engines</h2><span class="meta" id="engMeta">probing</span></div>
+        <div class="body"><div class="rows" id="engRows" style="border-top:none;margin-top:0"></div></div>
+      </section>
+    </div>
+
+    <div class="foot">
+      <p>A result here is a lead with a source, not a conclusion. The dedicated page for each identifier shows the full field list, the reason for every absence and the evidence link behind every fact; this page exists to tell you which of them is worth opening.</p>
+    </div>
+  </div>
+</div>
+<script src="/v2/search.js"></script>
+</body>
+</html>

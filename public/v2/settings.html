@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>FARKO — settings</title>
+<meta name="theme-color" content="#080D19" />
+<link rel="stylesheet" href="/v2/styles.css?v=4" />
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <span class="glyph">◈</span>
+      <span>
+        <span class="name">FARKO</span><br />
+        <span class="tag">public-source intelligence</span>
+      </span>
+    </div>
+    <nav class="nav">
+      <span class="group">OVERVIEW</span>
+      <a href="/v2/overview">Intelligence Overview</a>
+      <span class="group">SEARCH</span>
+      <a href="/v2/search">One search</a>
+      <a href="/v2/password">Password exposure</a>
+<span class="group">INFRASTRUCTURE</span>
+      <a href="/v2/corporate">Corporate</a>
+      <span class="group">INTELLIGENCE</span>
+      <a href="/v2/graph">Investigation Graph</a>
+      <span class="group">OPERATIONS</span>
+      <a href="/v2/monitor">Monitoring</a>
+      <a href="/sources">Data Sources</a>
+      <a href="/cli">Command Line</a>
+      <a href="/v2/settings" aria-current="page">Settings</a>
+
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="crumb">Operations</div>
+        <h1>Settings</h1>
+      </div>
+      <div class="env">free sources · no paid keys</div>
+    </div>
+
+    <div class="wrap" data-sections="">
+      <p class="lede">The owner console: hand-approve or close watching access, run the watches, read what the mailer would send, read each source's counters, and accept or reject an incoming proof. These are the same controls as the old admin page, behind the same token, and none of the logic behind them was rewritten.</p>
+      <section class="panel" id="gate">
+        <div class="head"><h2>Owner sign-in</h2><span class="meta">token held in this tab only</span></div>
+        <div class="body">
+          <p class="hint">This page reads and writes owner-only records, so it needs the admin token. The token is kept in this tab's session storage and is sent with each request; it is never written to a cookie, a URL or a log, and closing the tab clears it.</p>
+          <form class="query" id="gateForm" autocomplete="off">
+            <input id="pass" type="password" dir="ltr" autocomplete="current-password" placeholder="admin token" style="min-width:0;width:100%" required />
+            <button class="btn" type="submit">Sign in</button>
+          </form>
+          <p class="hint" id="gateMsg"></p>
+        </div>
+      </section>
+
+      <div id="console" hidden>
+        <section class="panel">
+          <div class="head"><h2>Watching access</h2><span class="meta">hand approval · no payment path</span></div>
+          <div class="body">
+            <p class="hint">Watching has no payment gateway, so an address is opened by hand here. It goes in as plan "manual" and the watch gate accepts it. Closing it revokes that address.</p>
+            <form class="query" id="grantForm" autocomplete="off">
+              <input id="grantEmail" type="email" dir="ltr" placeholder="customer@example.com" required />
+              <button class="btn" type="submit">Open watching</button>
+              <button class="btn" type="button" id="revokeBtn">Close it</button>
+            </form>
+            <p class="hint" id="grantMsg"></p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="head"><h2>Watch run</h2><span class="meta">manual, no scheduler</span></div>
+          <div class="body">
+            <p class="hint">Re-reads every watched entity, stores what changed, and sends the digest through the outbox or the mailer. A manual run does not need a scheduler.</p>
+            <p><button class="btn" id="runWatches" type="button">Run now</button> <span class="hint" id="runMsg"></span></p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="head"><h2>Source counters</h2><span class="meta" id="connMeta">not read yet</span></div>
+          <div class="body">
+            <p class="hint">One row per connector: how often it answered, came back empty, refused or timed out. A source that quietly died shows up here as a number instead of going unnoticed.</p>
+            <p><button class="btn" id="loadConn" type="button">Read counters</button></p>
+            <div class="rows" id="connRows" style="border-top:none;margin-top:0"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="head"><h2>Outbox</h2><span class="meta" id="boxMeta">not read yet</span></div>
+          <div class="body">
+            <p class="hint">What the mailer would send. With MAIL_DRY_RUN=1 every alert is stored here instead of sent, so the exact email can be read before any key exists.</p>
+            <p><button class="btn" id="loadBox" type="button">Read outbox</button></p>
+            <div id="boxRows"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="head"><h2>Incoming proofs</h2><span class="meta" id="proofMeta">not read yet</span></div>
+          <div class="body">
+            <p class="hint">Check the image, the amount and the number yourself, then accept or reject. Access opens on the customer address after you accept it. The image opens in a new tab; nothing is embedded here.</p>
+            <p><button class="btn" id="refresh" type="button">Refresh</button> <button class="btn" id="signOut" type="button">Sign out</button></p>
+            <div class="rows" id="proofRows" style="border-top:none;margin-top:0"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="foot">
+      <p>This console can open and close watching by hand, run the watches, read the outbox and the source counters, and accept or reject a proof. It cannot create a paid plan, send mail without a mailer key, change a source's terms, or see who is inside a place. Everything it shows is read from the same endpoints the old admin page used.</p>
+    </div>
+  </div>
+</div>
+<script src="/v2/settings.js"></script>
+</body>
+</html>

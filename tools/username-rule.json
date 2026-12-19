@@ -1,0 +1,5 @@
+{
+  "version": 3,
+  "hash": "86c49be8a516e52d",
+  "rule": "GENERIC_DENIALS + USERNAME_ECHO_SITES + checkUsernameOnSite"
+}

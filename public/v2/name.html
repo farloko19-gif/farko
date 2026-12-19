@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>FARKO — name</title>
+<meta name="theme-color" content="#080D19" />
+<link rel="stylesheet" href="/v2/styles.css?v=4" />
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <span class="glyph">◈</span>
+      <span>
+        <span class="name">FARKO</span><br />
+        <span class="tag">public-source intelligence</span>
+      </span>
+    </div>
+    <nav class="nav">
+      <span class="group">OVERVIEW</span>
+      <a href="/v2/overview">Intelligence Overview</a>
+      <span class="group">SEARCH</span>
+      <a href="/v2/search">One search</a>
+      <a href="/v2/password">Password exposure</a>
+<span class="group">INFRASTRUCTURE</span>
+      <a href="/v2/corporate">Corporate</a>
+      <span class="group">INTELLIGENCE</span>
+      <a href="/v2/graph">Investigation Graph</a>
+      <span class="group">OPERATIONS</span>
+      <a href="/v2/monitor">Monitoring</a>
+      <a href="/sources">Data Sources</a>
+      <a href="/cli">Command Line</a>
+      <a href="/v2/settings">Settings</a>
+
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="crumb">Identifiers</div>
+        <h1>Name</h1>
+      </div>
+      <div class="env">free sources · no paid keys</div>
+    </div>
+
+    <div class="wrap" data-sections="">
+      <p class="lede">Shows how a name is broken up, transliterated and matched, and what the public sanctions lists say about it as written. It does not search for a person: a name match is a candidate for a human to check, never an identification.</p>
+      <form class="query" id="f" autocomplete="off">
+        <input id="name" type="text" maxlength="120" placeholder="a person or company name" required />
+        <button class="btn" type="submit">Analyse</button>
+      </form>
+
+      <section class="panel" id="panel" hidden>
+        <div class="head">
+          <h2 id="panelTitle">Result</h2>
+          <span class="meta" id="panelMeta"></span>
+        </div>
+        <div class="body"><div class="rows" id="rows" style="border-top:none;margin-top:0"></div></div>
+      </section>
+
+      <section class="panel" id="hardfail" hidden>
+        <div class="body"><div class="alert"><strong>Nothing was returned.</strong> <span id="hardfailText"></span></div></div>
+      </section>
+    </div>
+
+    <div class="foot">
+      <p><b>Computed</b> lines are derived from the characters you typed and say so. <b>Official record</b> lines come from a named public list, with the list copy date. Nothing on this page decides that two names are the same person.</p>
+    </div>
+  </div>
+</div>
+<script src="/v2/identifier.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>FARKO — corporate</title>
+<meta name="theme-color" content="#080D19" />
+<link rel="stylesheet" href="/v2/styles.css?v=4" />
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <span class="glyph">◈</span>
+      <span>
+        <span class="name">FARKO</span><br />
+        <span class="tag">public-source intelligence</span>
+      </span>
+    </div>
+    <nav class="nav">
+      <span class="group">OVERVIEW</span>
+      <a href="/v2/overview">Intelligence Overview</a>
+      <span class="group">SEARCH</span>
+      <a href="/v2/search">One search</a>
+      <a href="/v2/password">Password exposure</a>
+<span class="group">INFRASTRUCTURE</span>
+      <a href="/v2/corporate" aria-current="page">Corporate</a>
+      <span class="group">INTELLIGENCE</span>
+      <a href="/v2/graph">Investigation Graph</a>
+      <span class="group">OPERATIONS</span>
+      <a href="/v2/monitor">Monitoring</a>
+      <a href="/sources">Data Sources</a>
+      <a href="/cli">Command Line</a>
+      <a href="/v2/settings">Settings</a>
+
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="crumb">Infrastructure</div>
+        <h1>Corporate</h1>
+      </div>
+      <div class="env">free sources · no paid keys</div>
+    </div>
+
+    <div class="wrap" data-sections="corporate,branches,registries">
+      <p class="lede">Corporate identity and relationships from public registries: the legal entity behind a name, its registry identifier, its parent and its registered addresses where a registry publishes them. Nothing here is inferred from a website footer.</p>
+      <form class="query" id="f" autocomplete="off">
+        <input id="q" type="text" maxlength="200" placeholder="a company or group name" required />
+        <input id="city" type="text" maxlength="80" placeholder="city (optional)" />
+        <input id="country" type="text" maxlength="2" placeholder="country code (optional, e.g. DE)" autocomplete="off" aria-label="ISO country code" style="max-width:230px" />
+        <button class="btn" type="submit">Look up</button>
+      </form>
+      <p class="hint">The corporate section is built from the same report engine: GLEIF for the legal entity, registries for the filing record, and the entity's own published material.</p>
+
+      <section class="panel" id="panel" hidden>
+        <div class="head"><h2 id="panelTitle">Corporate</h2><span class="meta" id="panelMeta"></span></div>
+        <div class="body"><div class="totals" id="totals" style="margin-bottom:14px"></div><div id="sections"></div></div>
+      </section>
+
+      <section class="panel" id="hardfail" hidden>
+        <div class="body"><div class="alert"><strong>Nothing was returned.</strong> <span id="hardfailText"></span></div></div>
+      </section>
+    </div>
+
+    <div class="foot">
+      <p>No registry account is created and no paid registry API is used. Where a registry requires a paid plan or refuses automated reads, the row says so instead of showing an empty result.</p>
+    </div>
+  </div>
+</div>
+<script src="/v2/domain.js"></script>
+</body>
+</html>

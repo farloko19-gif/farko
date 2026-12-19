@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>FARKO — username intelligence</title>
+<meta name="description" content="Public profile pages that exist for a handle, with the exact URL and the time each was checked. A matching handle is not proof that one person owns the accounts." />
+<meta name="theme-color" content="#080D19" />
+<link rel="stylesheet" href="/v2/styles.css?v=4" />
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <span class="glyph">◈</span>
+      <span>
+        <span class="name">FARKO</span><br />
+        <span class="tag">public-source intelligence</span>
+      </span>
+    </div>
+    <nav class="nav">
+      <span class="group">OVERVIEW</span>
+      <a href="/v2/overview">Intelligence Overview</a>
+      <span class="group">SEARCH</span>
+      <a href="/v2/search">One search</a>
+      <a href="/v2/password">Password exposure</a>
+<span class="group">INFRASTRUCTURE</span>
+      <a href="/v2/corporate">Corporate</a>
+
+      <span class="group">INTELLIGENCE</span>
+      <a href="/v2/graph">Investigation Graph</a>
+      
+
+      <span class="group">OPERATIONS</span>
+      <a href="/v2/monitor">Monitoring</a>
+      <a href="/sources">Data Sources</a>
+      <a href="/cli">Command Line</a>
+      <a href="/v2/settings">Settings</a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="crumb">Identifiers</div>
+        <h1>Username</h1>
+      </div>
+      <div class="env" id="env">free sources · no paid keys</div>
+    </div>
+
+    <div class="wrap">
+      <p class="lede">Checks whether a public profile page exists for a handle on a fixed list of sites, and shows the exact URL and the time it was checked. A handle is not an identity: two accounts using the same name are not evidence that one person owns them, and this tool will never say that they are.</p>
+
+      <form class="query" id="uform" autocomplete="off">
+        <input id="handle" type="text" maxlength="40" placeholder="a public handle, without @" required />
+        <select id="list" aria-label="site list">
+          <option value="sherlock">Sherlock · 481 sites</option>
+          <option value="maigret">Maigret · 1,198 sites</option>
+        </select>
+        <button class="btn" type="submit" id="go">Scan</button>
+      </form>
+      <p class="hint">2 to 40 characters: letters, digits, dot, underscore or hyphen. The scan runs in batches of 24 sites and results appear as each batch lands.</p>
+
+      <section class="panel" id="panel" hidden>
+        <div class="head">
+          <h2 id="panelTitle">Scan</h2>
+          <span class="meta" id="panelMeta"></span>
+        </div>
+        <div class="body">
+          <div class="progress">
+            <div class="track"><div class="fill" id="fill"></div></div>
+            <div class="num" id="prognum">0 / 0</div>
+          </div>
+
+          <div class="totals" id="totals" style="margin-top:16px"></div>
+
+          <div class="rows" id="rows"></div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+            <button class="btn ghost" type="button" id="expJson">Export JSON</button>
+            <button class="btn ghost" type="button" id="expCsv">Export CSV</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="hardfail" hidden>
+        <div class="body">
+          <div class="alert"><strong>Scan stopped.</strong> <span id="hardfailText"></span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="foot">
+      <p><b>Found</b> means the handle appears as readable text on that site's page and the site did not say there is no such account. It does not mean the site confirmed an account, and it does not mean any two of these pages belong to one person.</p>
+      <p><b>Answered, no handle</b> means the site answered but the page does not show this handle. <b>Unknown</b> means the site gave no usable signal either way. <b>Blocked</b> means the site refused, rate-limited or timed out, and is never counted as an absence. <b>Not found</b> means a 404, the site's own not-found page, or a name that appears only inside a denial sentence.</p>
+      <p>Only the first 300 KB of a page is read. A profile past that, or a page that builds itself in the browser, comes back as "answered, no handle" or blocked, never as "no account here". Site list: Sherlock (MIT) and the positive-marker subset of Maigret (MIT).</p>
+    </div>
+  </div>
+</div>
+<script src="/v2/username.js?v=3"></script>
+</body>
+</html>
