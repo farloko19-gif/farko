@@ -82,12 +82,55 @@ async function handleSubscribe(request, env) {
   return jsonOut({ ok: true, id, message: 'proof received. access opens after the payment is confirmed by hand.' });
 }
 
+/* The passcode is the only door to grant, reject, purge and list subscribers, so wrong
+   guesses are counted per client IP in KV. An isolate's memory is not a place to count
+   them: the isolate is recycled and the counter walks away with it. The first two wrong
+   guesses cost nothing, then each one costs the next attempt a longer wait, and a correct
+   passcode clears the record. */
+const ADMIN_BACKOFF = [0, 0, 2, 10, 30, 120, 600, 3600]; // seconds of lockout, by failure count
+const adminFailKey = (ip) => 'admin:fail:' + ip;
+
+function adminClientIp(request) {
+  const h = request.headers;
+  const raw = h.get('cf-connecting-ip') || h.get('x-forwarded-for') || 'anon';
+  return String(raw).split(',')[0].trim().slice(0, 64) || 'anon';
+}
+
+async function adminFailState(env, ip) {
+  if (!env || !env.SUBS) return { n: 0, until: 0 };
+  try {
+    const raw = await env.SUBS.get(adminFailKey(ip));
+    if (!raw) return { n: 0, until: 0 };
+    const st = JSON.parse(raw);
+    return { n: Number(st && st.n) || 0, until: Number(st && st.until) || 0 };
+  } catch (e) {
+    return { n: 0, until: 0 };
+  }
+}
+
 async function handleAdminLogin(request, env) {
   if (!env || !env.ADMIN_PASSCODE) return jsonOut({ error: 'no_passcode', message: 'the admin passcode is not set yet.' }, 503);
+  const ip = adminClientIp(request);
+  const state = await adminFailState(env, ip);
+  const now = Date.now();
+  if (state.until > now) {
+    const wait = Math.max(1, Math.ceil((state.until - now) / 1000));
+    return jsonOut({ error: 'rate_limited', message: 'wrong codes came in too fast from this address. wait ' + wait + ' seconds.', retryAfterSeconds: wait }, 429, { 'retry-after': String(wait) });
+  }
   const body = await request.json().catch(() => ({}));
   if (!sameSecret(body.passcode, env.ADMIN_PASSCODE)) {
+    const n = state.n + 1;
+    const delay = ADMIN_BACKOFF[Math.min(n, ADMIN_BACKOFF.length - 1)];
+    if (env.SUBS) {
+      try {
+        await env.SUBS.put(adminFailKey(ip), JSON.stringify({ n, until: now + delay * 1000, last: new Date(now).toISOString() }), { expirationTtl: Math.max(60, Math.min(delay * 2, 3600)) });
+      } catch (e) {}
+    }
     await new Promise((r) => setTimeout(r, 400));
-    return jsonOut({ error: 'bad_passcode', message: 'wrong code.' }, 401);
+    return jsonOut({ error: 'bad_passcode', message: 'wrong code.' }, 401, delay > 0 ? { 'retry-after': String(delay) } : undefined);
+  }
+  if (env.SUBS && state.n) {
+    try { await env.SUBS.delete(adminFailKey(ip)); } catch (e) {}
   }
   const token = randToken(24);
   await env.SUBS.put('admin:session:' + token, nowIso(), { expirationTtl: SESSION_TTL });
